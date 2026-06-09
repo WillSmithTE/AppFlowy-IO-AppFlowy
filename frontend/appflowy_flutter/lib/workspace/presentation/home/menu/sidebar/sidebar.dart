@@ -439,6 +439,28 @@ class _SidebarState extends State<_Sidebar> {
       context.read<SpaceBloc>().add(const SpaceEvent.didReceiveSpaceUpdate());
     }
 
+    // the workspace is in space mode but has no spaces. Show an explicit empty
+    // state instead of the folder section, whose placeholders otherwise look
+    // like a perpetual loading indicator.
+    if (containsSpace &&
+        spaceState.spaces.isEmpty &&
+        workspaceState.isCollabWorkspaceOn) {
+      return Expanded(
+        child: Padding(
+          padding: menuHorizontalInset + const EdgeInsets.all(16.0),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: FlowyText.regular(
+              LocaleKeys.space_noSpaces.tr(),
+              color: Theme.of(context).hintColor,
+              textAlign: TextAlign.center,
+              maxLines: 3,
+            ),
+          ),
+        ),
+      );
+    }
+
     return !containsSpace ||
             spaceState.spaces.isEmpty ||
             !workspaceState.isCollabWorkspaceOn
